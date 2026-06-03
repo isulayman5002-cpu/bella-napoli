@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Napoli - Authentic Italian Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5ECD7;
+    --warm-white: #FAF6EE;
+    --charcoal: #1A1612;
+    --dark: #0F0D0A;
+    --amber: #C8732A;
+    --amber-light: #E8923D;
+    --red: #A63220;
+    --muted: #7A6E62;
+    --border: rgba(200, 115, 42, 0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(15,13,10,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--amber-light);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--cream); font-weight: 400; font-style: italic; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul li a {
+    text-decoration: none; color: var(--cream);
+    font-size: 0.85rem; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  nav ul li a:hover { opacity: 1; color: var(--amber-light); }
+  .nav-cta {
+    background: var(--amber); color: var(--dark) !important;
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+    font-weight: 500; opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--amber-light) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(15,13,10,0.95) 40%, rgba(166,50,32,0.15) 100%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(200,115,42,0.03) 60px,
+        rgba(200,115,42,0.03) 61px
+      );
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--amber); font-weight: 500;
+    border: 0.5px solid var(--amber);
+    padding: 0.35rem 0.85rem; border-radius: 2px;
+    display: inline-block; margin-bottom: 1.8rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900; line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+  h1 em { color: var(--amber-light); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(245,236,215,0.65);
+    max-width: 420px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: var(--dark);
+    padding: 0.9rem 2rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 2px; transition: background 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber-light); }
+  .btn-ghost {
+    background: transparent; color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: 0.5px solid rgba(245,236,215,0.35);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 2px; transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber-light); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--amber-light);
+  }
+  .stat-label {
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 3rem; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--amber); font-weight: 500; margin-bottom: 0.75rem;
+    display: block;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  h2 em { color: var(--amber-light); font-style: italic; }
+
+  /* ABOUT */
+  #about {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: rgba(245,236,215,0.65); line-height: 1.8;
+    margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .about-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .about-card {
+    background: var(--dark);
+    border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    text-align: center;
+  }
+  .about-card-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .about-card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); font-weight: 500; }
+  .about-card-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.5; }
+
+  /* MENU */
+  #menu { background: var(--dark); }
+  .menu-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.55rem 1.4rem;
+    border: 0.5px solid var(--border); border-radius: 2px;
+    background: transparent; color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--amber); color: var(--dark);
+    border-color: var(--amber); font-weight: 500;
+  }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .menu-item {
+    background: var(--charcoal); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .menu-item:hover { border-color: var(--amber); }
+  .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .menu-item-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; }
+  .menu-item-price { color: var(--amber-light); font-weight: 500; font-size: 1rem; }
+  .menu-item-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .menu-item-tag {
+    display: inline-block; margin-top: 0.75rem;
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    background: rgba(200,115,42,0.15); color: var(--amber);
+    border: 0.5px solid rgba(200,115,42,0.3);
+  }
+
+  /* TESTIMONIALS */
+  #reviews { background: var(--charcoal); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--dark); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+  }
+  .stars { color: var(--amber); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text { font-size: 0.9rem; color: rgba(245,236,215,0.7); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--amber); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.75rem; color: var(--dark);
+  }
+  .reviewer-name { font-size: 0.85rem; font-weight: 500; }
+  .reviewer-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* RESERVATION */
+  #reserve {
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .reserve-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .form-group input, .form-group select {
+    background: var(--charcoal); border: 0.5px solid var(--border);
+    color: var(--cream); padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    border-radius: 2px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--amber); }
+  .form-group select option { background: var(--charcoal); }
+  .reserve-info h2 { margin-bottom: 1.5rem; }
+  .contact-line {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 0; border-bottom: 0.5px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .contact-line-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; min-width: 60px; }
+  .contact-line-val { color: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); padding: 3rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--amber-light); }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--amber-light); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    #about, #reserve { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Bella <span>Napoli</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#reserve" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-tag">Est. 1998 · Lagos, Nigeria</div>
+  <h1>Taste the <em>Soul</em> of Naples</h1>
+  <p class="hero-sub">Handcrafted pizza, wood-fired flavours, and generations of Italian tradition — brought to your table.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-primary">Explore Our Menu</a>
+    <a href="#reserve" class="btn-ghost">Book a Table</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Years Serving</div>
+    </div>
+    <div>
+      <div class="stat-num">48</div>
+      <div class="stat-label">Menu Items</div>
+    </div>
+    <div>
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-text">
+    <span class="section-tag">Our Story</span>
+    <h2>Where Every Meal is a <em>Memory</em></h2>
+    <p>Founded in 1998 by Chef Marco Rossi, Bella Napoli was born from a love letter to the streets of Naples. Every recipe is rooted in tradition — no shortcuts, no compromises.</p>
+    <p>We import our San Marzano tomatoes directly from Campania, use only 00-grade flour for our doughs, and fire every pizza in our custom-built oak wood oven at 450°C.</p>
+    <a href="#reserve" class="btn-primary">Make a Reservation</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <div class="about-card-icon">🔥</div>
+      <div class="about-card-title">Wood Fired</div>
+      <div class="about-card-desc">450°C oak oven for that perfect char</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🍅</div>
+      <div class="about-card-title">Imported</div>
+      <div class="about-card-desc">San Marzano tomatoes from Campania</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">👨‍🍳</div>
+      <div class="about-card-title">Family Recipe</div>
+      <div class="about-card-desc">3 generations of authentic tradition</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌿</div>
+      <div class="about-card-title">Fresh Daily</div>
+      <div class="about-card-desc">Herbs and ingredients sourced daily</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <span class="section-tag">What We Serve</span>
+  <h2>Our <em>Signature</em> Dishes</h2>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="tab" onclick="filterMenu('pizza', this)">Pizza</button>
+    <button class="tab" onclick="filterMenu('pasta', this)">Pasta</button>
+    <button class="tab" onclick="filterMenu('starters', this)">Starters</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-item" data-cat="pizza">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Margherita Classica</div>
+        <div class="menu-item-price">₦4,500</div>
+      </div>
+      <div class="menu-item-desc">San Marzano tomato, fior di latte mozzarella, fresh basil, extra virgin olive oil</div>
+      <span class="menu-item-tag">Bestseller</span>
+    </div>
+    <div class="menu-item" data-cat="pizza">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Diavola Picante</div>
+        <div class="menu-item-price">₦5,800</div>
+      </div>
+      <div class="menu-item-desc">Spicy Calabrian salami, smoked mozzarella, chilli flakes, roasted peppers</div>
+      <span class="menu-item-tag">Spicy</span>
+    </div>
+    <div class="menu-item" data-cat="pizza">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Tartufo Nero</div>
+        <div class="menu-item-price">₦7,200</div>
+      </div>
+      <div class="menu-item-desc">Black truffle cream, wild mushrooms, taleggio, fresh thyme, truffle oil</div>
+      <span class="menu-item-tag">Chef's Special</span>
+    </div>
+    <div class="menu-item" data-cat="pasta">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Cacio e Pepe</div>
+        <div class="menu-item-price">₦4,200</div>
+      </div>
+      <div class="menu-item-desc">Tonnarelli pasta, aged Pecorino Romano, Parmigiano-Reggiano, cracked black pepper</div>
+      <span class="menu-item-tag">Vegetarian</span>
+    </div>
+    <div class="menu-item" data-cat="pasta">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Spaghetti Vongole</div>
+        <div class="menu-item-price">₦6,500</div>
+      </div>
+      <div class="menu-item-desc">Fresh clams, white wine, garlic, parsley, cherry tomatoes, chilli</div>
+      <span class="menu-item-tag">Seafood</span>
+    </div>
+    <div class="menu-item" data-cat="starters">
+      <div class="menu-item-top">
+        <div class="menu-item-name">Burrata Pugliese</div>
+        <div class="menu-item-price">₦3,800</div>
+      </div>
+      <div class="menu-item-desc">Creamy burrata, heritage tomatoes, Sicilian green olives, basil oil, sea salt</div>
+      <span class="menu-item-tag">Vegetarian</span>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <span class="section-tag">What Guests Say</span>
+  <h2>Loved by <em>Thousands</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"The Margherita alone is worth every naira. That wood-fired crust is something else — crispy, chewy, perfect. I've been coming here every Friday for two years."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AO</div>
+        <div>
+          <div class="reviewer-name">Adaeze Okafor</div>
+          <div class="reviewer-sub">Regular customer · Lagos</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Brought my family for my birthday dinner. The whole experience — the ambiance, the food, the service — was absolutely world class. The Tartufo pizza had us speechless."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">KA</div>
+        <div>
+          <div class="reviewer-name">Kelechi Amadi</div>
+          <div class="reviewer-sub">Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"I've eaten pizza in Naples itself. Bella Napoli is genuinely that level. The dough, the sauce, the ingredients — everything is authentic. Absolutely remarkable."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">TI</div>
+        <div>
+          <div class="reviewer-name">Tunde Ibidapo</div>
+          <div class="reviewer-sub">Food blogger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="reserve-info">
+    <span class="section-tag">Book a Table</span>
+    <h2>Reserve Your <em>Experience</em></h2>
+    <p style="color: rgba(245,236,215,0.6); font-weight: 300; line-height: 1.7; margin-bottom: 2rem;">
+      Whether it's a quiet dinner for two or a celebration for twenty, we'll make it unforgettable. Reservations recommended for weekends.
+    </p>
+    <div class="contact-line">
+      <span class="contact-line-label">Phone</span>
+      <span class="contact-line-val">+234 801 234 5678</span>
+    </div>
+    <div class="contact-line">
+      <span class="contact-line-label">Email</span>
+      <span class="contact-line-val">hello@bellanapoli.ng</span>
+    </div>
+    <div class="contact-line">
+      <span class="contact-line-label">Hours</span>
+      <span class="contact-line-val">Mon–Sun · 12pm – 10:30pm</span>
+    </div>
+    <div class="contact-line" style="border-bottom: none;">
+      <span class="contact-line-label">Location</span>
+      <span class="contact-line-val">14 Adeola Odeku St, Victoria Island</span>
+    </div>
+  </div>
+  <div>
+    <div class="reserve-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Adaeze">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Okafor">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+            <option>9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <select>
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 – 4 guests</option>
+          <option>5 – 8 guests</option>
+          <option>9+ guests (call us)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+234 800 000 0000">
+      </div>
+      <button class="btn-primary" style="margin-top: 0.5rem;" onclick="this.textContent='Reservation Sent ✓'; this.style.background='#3B6D11'">Confirm Reservation</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Bella Napoli</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#reserve">Reserve</a>
+  </div>
+  <div class="footer-copy">© 2026 Bella Napoli. All rights reserved.</div>
+</footer>
+
+<script>
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
